@@ -1,0 +1,73 @@
+{
+  "alerted_weeks": [
+    3,
+    4
+  ],
+  "conditions": {
+    "config": "versions/v0",
+    "mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "n_runs": 3,
+    "n_tasks": 40,
+    "split": "val",
+    "workspace": "isolated_copy"
+  },
+  "note": "Ở mode mock, phản hồi tất định nên pass@3 bằng pass^3; chuỗi tuần mẫu 94% -> 91% -> 84% -> 79% kích hoạt cảnh báo ở tuần 3 và tuần 4 (< 85%).",
+  "pass_all_3": 0.5,
+  "pass_at_3": 0.5,
+  "runs": [
+    {
+      "config": "versions/v0",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "pass_rate": 0.5,
+      "passed": 20,
+      "run": 1,
+      "split": "val",
+      "total": 40
+    },
+    {
+      "config": "versions/v0",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "pass_rate": 0.5,
+      "passed": 20,
+      "run": 2,
+      "split": "val",
+      "total": 40
+    },
+    {
+      "config": "versions/v0",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "pass_rate": 0.5,
+      "passed": 20,
+      "run": 3,
+      "split": "val",
+      "total": 40
+    }
+  ],
+  "weekly_alerts": [
+    {
+      "alert": false,
+      "rate": 0.94,
+      "week": 1
+    },
+    {
+      "alert": false,
+      "rate": 0.91,
+      "week": 2
+    },
+    {
+      "alert": true,
+      "rate": 0.84,
+      "week": 3
+    },
+    {
+      "alert": true,
+      "rate": 0.79,
+      "week": 4
+    }
+  ],
+  "weekly_drift_threshold": 0.85
+}

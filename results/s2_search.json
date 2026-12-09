@@ -1,0 +1,65 @@
+{
+  "conditions": {
+    "k_candidates": 5,
+    "mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "val_b_tasks": 20,
+    "val_tasks": 40,
+    "workspace": "isolated_copy"
+  },
+  "selected": {
+    "candidate": "cand_3_dedupe_only",
+    "val_b_pass_rate": 0.7,
+    "val_b_passed": 14,
+    "val_b_total": 20,
+    "val_pass_rate": 0.65,
+    "val_passed": 26,
+    "val_total": 40
+  },
+  "selection_rule": "Chọn ứng viên có val_pass_rate cao nhất (hòa thì lấy bản đầu tiên)",
+  "simulation": {
+    "candidates": 5,
+    "mean_best": 0.6901,
+    "seed": 2311,
+    "tasks": 40,
+    "trials": 5000,
+    "true_rate": 0.6
+  },
+  "v0_val_b_baseline": {
+    "val_b_pass_rate": 0.35,
+    "val_b_passed": 7,
+    "val_b_total": 20
+  },
+  "val_scores": [
+    {
+      "candidate": "cand_1_chunk_ma",
+      "val_pass_rate": 0.575,
+      "val_passed": 23,
+      "val_total": 40
+    },
+    {
+      "candidate": "cand_2_chunk_only",
+      "val_pass_rate": 0.55,
+      "val_passed": 22,
+      "val_total": 40
+    },
+    {
+      "candidate": "cand_3_dedupe_only",
+      "val_pass_rate": 0.65,
+      "val_passed": 26,
+      "val_total": 40
+    },
+    {
+      "candidate": "cand_4_broad",
+      "val_pass_rate": 0.425,
+      "val_passed": 17,
+      "val_total": 40
+    },
+    {
+      "candidate": "cand_5_ma_only",
+      "val_pass_rate": 0.45,
+      "val_passed": 18,
+      "val_total": 40
+    }
+  ]
+}

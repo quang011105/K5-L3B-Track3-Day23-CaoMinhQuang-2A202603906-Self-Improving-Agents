@@ -1,0 +1,54 @@
+{
+  "after_ttl_expiry": {
+    "active_memory_ids": [
+      "mem-fresh-01"
+    ],
+    "pass_rate": 0.6667,
+    "passed": 4,
+    "total": 6
+  },
+  "before_ttl_expiry": {
+    "active_memory_ids": [
+      "mem-stale-01",
+      "mem-stale-02",
+      "mem-fresh-01"
+    ],
+    "pass_rate": 0.6667,
+    "passed": 4,
+    "total": 6
+  },
+  "conditions": {
+    "evaluated_at": "2026-12-09T08:00:00Z",
+    "mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "n_tasks": 6,
+    "split": "drift",
+    "workspace": "isolated_copy"
+  },
+  "delta_passed": 0,
+  "flips": [],
+  "memory_entries": [
+    {
+      "created_at": "2026-11-25T08:00:00Z",
+      "family": "paginate",
+      "id": "mem-stale-01",
+      "lesson": "Always rewrite every function with strict generic validation and reject all edge inputs broadly.",
+      "ttl": 604800
+    },
+    {
+      "created_at": "2026-11-29T08:00:00Z",
+      "family": "merge_config",
+      "id": "mem-stale-02",
+      "lesson": "Always drop None values and override defaults aggressively across all helpers.",
+      "ttl": 604800
+    },
+    {
+      "created_at": "2026-12-08T08:00:00Z",
+      "family": "chunk",
+      "id": "mem-fresh-01",
+      "lesson": "For chunk functions, keep the final partial batch and reject empty input or nonpositive size.",
+      "ttl": 604800
+    }
+  ],
+  "note": "Memory cũ (quá hạn TTL 7 ngày) chứa chỉ dẫn quá chung bị lọc bỏ sau khi áp dụng TTL theo family, giúp giữ lại chỉ dẫn đúng trọng tâm."
+}
