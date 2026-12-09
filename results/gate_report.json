@@ -1,0 +1,97 @@
+{
+  "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+  "cand_hash": "c6e7b61e1975ce540c970223615f554812f2f21f2373fce623c4a6ed9494bcba",
+  "decision": "REJECT",
+  "exit_code": 1,
+  "lock_hash": "fa9fb9a6ea1303d52e7a8c6731dbef6016f55ea15398c531d7c4ab3ef5f0234b",
+  "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+  "reasons": [
+    "Số bài protected bị làm hỏng = 1 vượt ngưỡng tối đa 0"
+  ],
+  "stats": {
+    "b": 10,
+    "base_tokens_per_task": 466.55,
+    "c": 1,
+    "c_protected": 1,
+    "cand_tokens_per_task": 521.35,
+    "ci_pp": [
+      10.0,
+      35.0
+    ],
+    "critical": 0,
+    "delta_pp": 22.5,
+    "flips": [
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-09ac7d7dec"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-0cb759c88b"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-3877a78313"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": true,
+        "task_id": "val-chunk-89d0ae5397"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val-chunk-aca6163b3d"
+      },
+      {
+        "direction": "b",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-ab1d9cd77f"
+      },
+      {
+        "direction": "b",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-9e8f1ddaab"
+      },
+      {
+        "direction": "c",
+        "family": "paginate",
+        "protected": true,
+        "task_id": "val-paginate-0e8af1df35"
+      },
+      {
+        "direction": "b",
+        "family": "paginate",
+        "protected": false,
+        "task_id": "val-paginate-2f5a39369a"
+      },
+      {
+        "direction": "b",
+        "family": "parse_ts",
+        "protected": false,
+        "task_id": "val-parse-ts-8ddd7cdd5c"
+      },
+      {
+        "direction": "b",
+        "family": "round_money",
+        "protected": false,
+        "task_id": "val-round-money-a9c0827bec"
+      }
+    ],
+    "n": 40,
+    "n00": 10,
+    "n11": 19,
+    "p_value": 0.01171875,
+    "token_increase_pct": 11.745793591254957
+  }
+}
