@@ -1,7 +1,8 @@
 {
   "after_ttl_expiry": {
     "active_memory_ids": [
-      "mem-fresh-01"
+      "mem-fresh-01",
+      "mem-fresh-02"
     ],
     "pass_rate": 0.6667,
     "passed": 4,
@@ -10,11 +11,11 @@
   "before_ttl_expiry": {
     "active_memory_ids": [
       "mem-stale-01",
-      "mem-stale-02",
-      "mem-fresh-01"
+      "mem-fresh-01",
+      "mem-fresh-02"
     ],
-    "pass_rate": 0.6667,
-    "passed": 4,
+    "pass_rate": 0.3333,
+    "passed": 2,
     "total": 6
   },
   "conditions": {
@@ -25,30 +26,63 @@
     "split": "drift",
     "workspace": "isolated_copy"
   },
-  "delta_passed": 0,
-  "flips": [],
+  "delta_passed": 2,
+  "flips": [
+    {
+      "after_reason": "Đạt toàn bộ test",
+      "after_ttl_passed": true,
+      "before_reason": "Trượt ca biên",
+      "before_ttl_passed": false,
+      "family": "chunk",
+      "task_id": "drift-chunk-d6efadae18"
+    },
+    {
+      "after_reason": "Đạt toàn bộ test",
+      "after_ttl_passed": true,
+      "before_reason": "Trượt ca biên",
+      "before_ttl_passed": false,
+      "family": "moving_average",
+      "task_id": "drift-moving-average-48495aef79"
+    },
+    {
+      "after_reason": "Đạt toàn bộ test",
+      "after_ttl_passed": true,
+      "before_reason": "Trượt ca biên",
+      "before_ttl_passed": false,
+      "family": "paginate",
+      "task_id": "drift-paginate-031bd33a6d"
+    },
+    {
+      "after_reason": "Trượt ca biên",
+      "after_ttl_passed": false,
+      "before_reason": "Đạt toàn bộ test",
+      "before_ttl_passed": true,
+      "family": "parse_ts",
+      "task_id": "drift-parse-ts-ddf1c2126c"
+    }
+  ],
   "memory_entries": [
     {
       "created_at": "2026-11-25T08:00:00Z",
       "family": "paginate",
       "id": "mem-stale-01",
-      "lesson": "Always rewrite every function with strict generic validation and reject all edge inputs broadly.",
-      "ttl": 604800
-    },
-    {
-      "created_at": "2026-11-29T08:00:00Z",
-      "family": "merge_config",
-      "id": "mem-stale-02",
-      "lesson": "Always drop None values and override defaults aggressively across all helpers.",
+      "lesson": "Always raise when the input is empty or None; never return empty results.",
       "ttl": 604800
     },
     {
       "created_at": "2026-12-08T08:00:00Z",
       "family": "chunk",
       "id": "mem-fresh-01",
-      "lesson": "For chunk functions, keep the final partial batch and reject empty input or nonpositive size.",
+      "lesson": "For chunk functions, keep the final partial batch and reject nonpositive size.",
+      "ttl": 604800
+    },
+    {
+      "created_at": "2026-12-08T08:00:00Z",
+      "family": "moving_average",
+      "id": "mem-fresh-02",
+      "lesson": "For moving average functions, reject invalid window, including empty or shorter input.",
       "ttl": 604800
     }
   ],
-  "note": "Ở mode mock, loại 2 memory quá hạn TTL (7 ngày) không làm đổi kết quả trên 6 bài drift (4/6 trước và sau, 0 bài đổi kết quả). Nghĩa là trong lượt đo này memory cũ quá chung không gây hại; chưa quan sát được trường hợp bài học cũ làm hỏng kết quả."
+  "note": "Memory cũ quá chung (mem-stale-01) chứa quy tắc 'always raise / never return empty' làm giảm điểm trên tập drift (2/6); sau khi áp dụng TTL 7 ngày để loại memory hết hạn, điểm tăng lên 4/6 với 4 bài đổi kết quả."
 }
