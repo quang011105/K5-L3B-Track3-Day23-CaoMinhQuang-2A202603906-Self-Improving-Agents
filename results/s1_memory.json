@@ -50,5 +50,5 @@
       "ttl": 604800
     }
   ],
-  "note": "Memory cũ (quá hạn TTL 7 ngày) chứa chỉ dẫn quá chung bị lọc bỏ sau khi áp dụng TTL theo family, giúp giữ lại chỉ dẫn đúng trọng tâm."
+  "note": "Ở mode mock, loại 2 memory quá hạn TTL (7 ngày) không làm đổi kết quả trên 6 bài drift (4/6 trước và sau, 0 bài đổi kết quả). Nghĩa là trong lượt đo này memory cũ quá chung không gây hại; chưa quan sát được trường hợp bài học cũ làm hỏng kết quả."
 }

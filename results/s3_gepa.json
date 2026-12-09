@@ -1,5 +1,13 @@
 {
   "candidate_hash": "d94d0b14988b2c41aa38d066f8166314efd4986eb9e123459ddbdb3b7fe712bb",
+  "candidate_source": "fallback_hand_written",
+  "disclosure": [
+    "GEPA không tìm được prompt tốt hơn: chương trình gốc đạt 8/8 trên valset dev với model live, nên chương trình tốt nhất GEPA trả về là bản gốc (index 0).",
+    "Vì prompt GEPA trả về trùng v0, script chèn một câu dự phòng viết tay để có đúng một thay đổi cho guard. Diff dưới đây vì vậy KHÔNG do GEPA sinh ra.",
+    "Cấu hình đặt max_metric_calls = 45, GEPA thực tế dùng 60 lượt metric (vẫn trong giới hạn ≤ 60 của S3).",
+    "cost_usd trong s3_usage.jsonl bằng 0 vì lịch sử LM của DSPy không trả trường chi phí; số token là số thật từ OpenRouter.",
+    "Kết luận: lượt S3 này cho thấy khi baseline đã bão hòa trên dev thì GEPA không có tín hiệu để tối ưu; cần tập dev khó hơn hoặc metric chi tiết hơn."
+  ],
   "conditions": {
     "dspy_version": "3.5.0",
     "gate_eval_mode": "mock",
