@@ -1,0 +1,148 @@
+{
+  "candidate_hash": "d94d0b14988b2c41aa38d066f8166314efd4986eb9e123459ddbdb3b7fe712bb",
+  "conditions": {
+    "dspy_version": "3.5.0",
+    "gate_eval_mode": "mock",
+    "gepa_version": "0.1.4",
+    "max_metric_calls": 45,
+    "metric_calls_used": 60,
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "optimizer": "DSPy GEPA",
+    "provider": "openrouter",
+    "trainset_size": 12,
+    "valset_size": 8,
+    "workspace": "isolated_copy"
+  },
+  "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -7,3 +7,4 @@\n Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n Keep explicit None distinct from a missing key when combining settings.\n Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+Ensure chunk rejects empty input or nonpositive size while keeping the final partial batch, and moving_average rejects nonpositive windows or windows longer than the input.\n",
+  "gate_decision": {
+    "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+    "cand_hash": "d94d0b14988b2c41aa38d066f8166314efd4986eb9e123459ddbdb3b7fe712bb",
+    "decision": "REJECT",
+    "exit_code": 1,
+    "lock_hash": "9015c3384b059ff6751f0866633ebfc82b0c4f26e8dd2848707af3c8564c862d",
+    "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+    "reasons": [
+      "Tăng ròng b - c = 2 nhỏ hơn ngưỡng tối thiểu 4",
+      "Số bài bị làm hỏng c = 6 vượt ngưỡng tối đa 2",
+      "Số bài protected bị làm hỏng = 1 vượt ngưỡng tối đa 0"
+    ],
+    "stats": {
+      "b": 8,
+      "base_tokens_per_task": 466.55,
+      "c": 6,
+      "c_protected": 1,
+      "cand_tokens_per_task": 510.675,
+      "ci_pp": [
+        -10.0,
+        20.0
+      ],
+      "critical": 0,
+      "delta_pp": 5.0,
+      "flips": [
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": false,
+          "task_id": "val-chunk-0cb759c88b"
+        },
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": false,
+          "task_id": "val-chunk-3877a78313"
+        },
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": true,
+          "task_id": "val-chunk-89d0ae5397"
+        },
+        {
+          "direction": "b",
+          "family": "chunk",
+          "protected": false,
+          "task_id": "val-chunk-aca6163b3d"
+        },
+        {
+          "direction": "c",
+          "family": "merge_config",
+          "protected": false,
+          "task_id": "val-merge-config-42f448b180"
+        },
+        {
+          "direction": "c",
+          "family": "merge_config",
+          "protected": false,
+          "task_id": "val-merge-config-70676c0963"
+        },
+        {
+          "direction": "b",
+          "family": "normalize_name",
+          "protected": false,
+          "task_id": "val-normalize-name-9e8f1ddaab"
+        },
+        {
+          "direction": "b",
+          "family": "paginate",
+          "protected": false,
+          "task_id": "val-paginate-2f5a39369a"
+        },
+        {
+          "direction": "c",
+          "family": "paginate",
+          "protected": false,
+          "task_id": "val-paginate-f342dc4d55"
+        },
+        {
+          "direction": "c",
+          "family": "parse_ts",
+          "protected": false,
+          "task_id": "val-parse-ts-10e8fa469a"
+        },
+        {
+          "direction": "c",
+          "family": "parse_ts",
+          "protected": false,
+          "task_id": "val-parse-ts-4d8fba89f8"
+        },
+        {
+          "direction": "b",
+          "family": "parse_ts",
+          "protected": false,
+          "task_id": "val-parse-ts-8ddd7cdd5c"
+        },
+        {
+          "direction": "c",
+          "family": "round_money",
+          "protected": true,
+          "task_id": "val-round-money-1df8f3af68"
+        },
+        {
+          "direction": "b",
+          "family": "round_money",
+          "protected": false,
+          "task_id": "val-round-money-a9c0827bec"
+        }
+      ],
+      "n": 40,
+      "n00": 12,
+      "n11": 14,
+      "p_value": 0.79052734375,
+      "token_increase_pct": 9.457721573250456
+    }
+  },
+  "guard": {
+    "changed_files": [
+      "system_prompt.md"
+    ],
+    "ok": true,
+    "reason_codes": []
+  },
+  "locked": true,
+  "usage_summary": {
+    "total_calls": 52,
+    "total_completion_tokens": 5532,
+    "total_cost_usd": "0.000000",
+    "total_prompt_tokens": 34717
+  }
+}
